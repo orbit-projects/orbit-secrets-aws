@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Document the minimum Secrets Manager and conditional KMS read permissions for the workload identity.
 - Map Secrets Manager `InvalidRequestException` to a sanitized `invalid-request` operation error.
 - Verify wheel and source distribution installation and imports in CI.
 

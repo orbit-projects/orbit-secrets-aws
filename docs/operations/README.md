@@ -1,6 +1,6 @@
 # Operations
 
-Configure the minimal required scope and prefer AWS standard credential chain, IAM roles, or workload identity. The adapter uses default provider identity behavior; it does not create identities or permissions. `resolve()` reads current or pinned version; `refresh()` performs a fresh provider read. Values are not cached.
+Prefer AWS standard credential chain, IAM roles, or workload identity. Grant the workload `secretsmanager:GetSecretValue` on only the secrets it must read. For a secret encrypted with a customer-managed KMS key, also grant `kms:Decrypt` on that key. Keep identity and key-policy administration outside the runtime role; this adapter does not create identities or permissions. `resolve()` reads current or pinned version; `refresh()` performs a fresh provider read. Values are not cached.
 
 Set request timeouts and concurrency to match the downstream service's quotas and the application's shutdown budget. Keep retry layers bounded: SDK retries plus application retries can multiply latency and request volume. Cancellation is propagated promptly.
 
