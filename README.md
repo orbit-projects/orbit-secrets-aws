@@ -31,7 +31,7 @@ SecretId is an AWS secret name or ARN; an explicit version is a VersionId. The p
 
 ## Identity and safety
 
-Use AWS standard credential chain, IAM roles, or workload identity. Do not pass long-lived credentials in source, CLI arguments, or application config. Requests have finite timeout and concurrency bounds. The adapter never caches resolved secret values, follows provider identity fallback only as defined by the official SDK, and never includes raw SDK messages, request bodies, or secret values in Orbit exceptions. Cancellation propagates.
+Use AWS standard credential chain, IAM roles, or workload identity. Grant the runtime identity `secretsmanager:GetSecretValue` only for the secrets it needs to read. If a secret uses a customer-managed KMS key, the identity also needs `kms:Decrypt` for that key. Do not pass long-lived credentials in source, CLI arguments, or application config. Requests have finite timeout and concurrency bounds. The adapter never caches resolved secret values, follows provider identity fallback only as defined by the official SDK, and never includes raw SDK messages, request bodies, or secret values in Orbit exceptions. Cancellation propagates.
 
 `aclose()` stops new requests, drains active calls, and closes the client. Register application shutdown to await it. Never log the returned value. Python cannot guarantee secret-memory zeroization.
 
