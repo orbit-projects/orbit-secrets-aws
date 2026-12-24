@@ -10,7 +10,7 @@ SecretId is an AWS secret name or ARN; an explicit version is a VersionId. The p
 
 ## Failure mapping
 
-Not-found and version-not-found outcomes are separate; authorization failures use a stable access-denied type; throttling, deadlines, and transport unavailability are marked retryable. Unknown SDK exceptions become a generic provider failure. Exception text and response bodies are not chained or exposed.
+Not-found and version-not-found outcomes are separate. AWS `InvalidRequestException` is returned as a non-retryable `SecretOperationError` with code `invalid-request`; it can indicate that the secret's current state does not permit the read, such as a secret scheduled for deletion. Authorization failures use a stable access-denied type; throttling, deadlines, and transport unavailability are marked retryable. Unknown SDK exceptions become a generic provider failure. Exception text and response bodies are not chained or exposed.
 
 ## Resource ownership
 

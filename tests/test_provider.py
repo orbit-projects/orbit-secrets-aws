@@ -18,6 +18,7 @@ import asyncio
 import pytest
 from orbit_secrets import (
     SecretAccessDeniedError,
+    SecretOperationError,
     SecretProviderClosedError,
     SecretReference,
     SecretUnavailableError,
@@ -81,6 +82,28 @@ async def test_explicit_version_is_sent_and_provider_message_is_discarded():
         await provider.resolve(SecretReference(name="local/test", version="v5"))
     assert client.request == {"SecretId": "local/test", "VersionId": "v5"}
     assert "secret token" not in str(caught.value)
+    assert caught.value.__cause__ is None
+    await provider.aclose()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("version", [None, "v5"])
+async def test_invalid_request_is_not_misreported_as_missing_secret(version):
+    class InvalidRequest(Exception):
+        response = {
+            "Error": {"Code": "InvalidRequestException", "Message": "scheduled for deletion"}
+        }
+
+    client = FakeClient(error=InvalidRequest("scheduled for deletion"))
+    provider = AWSSecretsProvider(client_factory=lambda: ClientContext(client))
+    reference = SecretReference(name="local/test", version=version)
+
+    with pytest.raises(SecretOperationError) as caught:
+        await provider.resolve(reference)
+
+    assert caught.value.code == "invalid-request"
+    assert caught.value.retryable is False
+    assert "scheduled for deletion" not in str(caught.value)
     assert caught.value.__cause__ is None
     await provider.aclose()
 

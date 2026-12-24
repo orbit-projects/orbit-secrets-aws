@@ -207,8 +207,10 @@ def _map_error(exc: Exception, *, requested_version: bool) -> Exception:
             candidate = error.get("Code")
             if isinstance(candidate, str):
                 code = candidate
-    if code in {"ResourceNotFoundException", "InvalidRequestException"}:
+    if code == "ResourceNotFoundException":
         return SecretVersionNotFoundError() if requested_version else SecretNotFoundError()
+    if code == "InvalidRequestException":
+        return SecretOperationError("invalid-request")
     if code in {"AccessDeniedException", "UnrecognizedClientException", "InvalidClientTokenId"}:
         return SecretAccessDeniedError()
     if code in {"ThrottlingException", "InternalServiceError", "ServiceUnavailableException"}:
