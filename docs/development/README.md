@@ -12,3 +12,28 @@ python -m build
 ```
 
 Declare the SDK dependency range tested in CI. Fake clients establish adapter logic only; they do not establish cloud service compatibility or IAM policy correctness.
+
+## Release readiness
+
+Before publishing a release, verify the exact source revision, dependency set, and built artifacts:
+
+- Require the hosted Python 3.11–3.14 matrix, dependency audit, wheel/source builds, and package
+  metadata checks to pass on the candidate commit. Inspect the distributions for the expected
+  provider modules and runtime SDK dependency; editable installation alone does not validate them.
+- Review the supported `aiobotocore` range against the Secrets Manager request/response fields and
+  client lifecycle used by the adapter. Keep SDK compatibility evidence with the declared package
+  bounds.
+- Preserve fake-backed coverage for name/ARN and version resolution, `SecretString` and
+  `SecretBinary` extraction, provider errors with sanitized messages, timeout and concurrency
+  bounds, cancellation, active-call draining, and repeated shutdown. These checks cover adapter
+  behavior but do not prove AWS IAM or service compatibility.
+- Verify default credential-chain and workload identity guidance, least-privilege `GetSecretValue`
+  access, `DescribeSecret` behavior where used, bounded request configuration, and shutdown
+  ownership. Do not add secret contents to logs, test artifacts, error messages, or release notes.
+- Confirm the changelog, supported Python range, package metadata, and alpha status match the
+  release candidate. State clearly that fake-backed CI does not validate account policy or live
+  AWS behavior.
+
+Live AWS validation is optional and must use a dedicated non-production account and one synthetic
+test secret with narrowly scoped permissions. Record service and SDK versions without recording
+secret contents.
