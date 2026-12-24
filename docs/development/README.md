@@ -15,6 +15,10 @@ Declare the SDK dependency range tested in CI. Fake clients establish adapter lo
 
 ## Release readiness
 
+CI installs the built wheel and source distribution into separate temporary targets without
+resolving dependencies, then verifies imports come from each installed archive. This checks
+archive contents, but not installation against independently published dependency releases.
+
 Before publishing a release, verify the exact source revision, dependency set, and built artifacts:
 
 - Require the hosted Python 3.11–3.14 matrix, dependency audit, wheel/source builds, and package
