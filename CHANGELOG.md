@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Map Secrets Manager `InvalidRequestException` to a sanitized `invalid-request` operation error.
 - Verify wheel and source distribution installation and imports in CI.
 
 ## 0.1.0a1
