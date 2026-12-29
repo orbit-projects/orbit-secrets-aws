@@ -2,14 +2,11 @@
 
 `orbit-secrets-aws` implements the provider-neutral async `SecretProvider` contract from `orbit-secrets`. It owns the aiobotocore Secrets Manager client, provider-specific identity, finite request timeout, bounded concurrency, safe error mapping, and client cleanup.
 
-**Status:** unpublished v0.1.0-alpha adapter review candidate. It supports Python 3.11 through 3.14. Unit tests use fake clients; no live credentials or production cloud service are required for tests.
+**Status:** pre-stable. The adapter uses provider SDK clients behind the documented boundary; default contract tests do not require provider credentials. Live-provider behavior remains owner verification.
 
 ## Install
 
-```bash
-# Run from the Orbit workspace root after checking out these sibling repositories.
-python -m pip install -e ./orbit-secrets -e ./orbit-secrets-aws
-```
+Install this adapter and `orbit-secrets` from the package sources configured for your application.
 
 ## Resolve and refresh
 
