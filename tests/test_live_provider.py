@@ -6,6 +6,7 @@ import os
 
 import pytest
 from orbit_secrets import SecretReference
+
 from orbit_secrets_aws import AWSSecretsConfig, AWSSecretsProvider
 
 _ENABLED = os.environ.get("ORBIT_SECRETS_RUN_LIVE_TESTS") == "1"
