@@ -5,7 +5,6 @@ from __future__ import annotations
 import os
 
 import pytest
-
 from orbit_secrets import SecretReference
 from orbit_secrets_aws import AWSSecretsConfig, AWSSecretsProvider
 
