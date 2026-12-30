@@ -43,7 +43,7 @@ mypy
 python -m build
 ```
 
-Live provider checks remain a separate gate. Run them only in a dedicated non-production account with one test secret and least-privilege read permissions; record exact account, service, and SDK version evidence without recording secret contents.
+An opt-in live check uses the real AWS SDK when `ORBIT_SECRETS_RUN_LIVE_TESTS=1` and `ORBIT_AWS_SECRETS_TEST_SECRET_ID` point to a dedicated synthetic secret. See the development guide for permissions and optional version/region settings. It reads version metadata only and never prints the payload.
 
 ## Documentation
 

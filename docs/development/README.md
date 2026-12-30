@@ -41,3 +41,13 @@ Before publishing a release, verify the exact source revision, dependency set, a
 Live AWS validation is optional and must use a dedicated non-production account and one synthetic
 test secret with narrowly scoped permissions. Record service and SDK versions without recording
 secret contents.
+
+## Live AWS check
+
+The opt-in live test calls AWS Secrets Manager through the real aiobotocore client. Set
+`ORBIT_SECRETS_RUN_LIVE_TESTS=1` and `ORBIT_AWS_SECRETS_TEST_SECRET_ID` to a dedicated synthetic
+secret in a non-production account. Credentials come from the standard AWS SDK chain. Optionally
+set `ORBIT_AWS_SECRETS_TEST_REGION` and `ORBIT_AWS_SECRETS_TEST_VERSION` to pin the region/version.
+The identity needs only `secretsmanager:GetSecretValue` for that secret and `kms:Decrypt` when its
+customer-managed key requires it. The check reads twice and asserts version metadata; it never
+prints or asserts secret contents. Always close the provider and use an isolated account.
